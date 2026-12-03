@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI in Marketing &amp; Social Media: A Student's Guide to Tomorrow</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        surface: {
+                            base: '#0B0F19',
+                            raised: '#111827',
+                            card: '#161F33',
+                            light: '#F8FAFC',
+                        },
+                        accent: {
+                            indigo: '#6366F1',
+                            violet: '#8B5CF6',
+                            emerald: '#10B981',
+                            cyan: '#06B6D4',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0B0F19;
+            color: #F1F5F9;
+            overflow-x: hidden;
+        }
+
+        .editorial-card {
+            background: rgba(22, 31, 51, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .editorial-card:hover {
+            border-color: rgba(99, 102, 241, 0.45);
+            box-shadow: 0 20px 40px -15px rgba(99, 102, 241, 0.18);
+        }
+
+        .light-panel {
+            background: #F8FAFC;
+            color: #0F172A;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+        }
+
+        .hero-gradient-text {
+            background: linear-gradient(125deg, #FFFFFF 0%, #C7D2FE 42%, #A78BFA 72%, #6EE7B7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cite-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.1rem 0.45rem;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: rgba(99, 102, 241, 0.16);
+            color: #A5B4FC;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            white-space: nowrap;
+        }
+
+        /* Custom Range Slider */
+        input[type="range"] {
+            -webkit-appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 8px;
+            border-radius: 999px;
+            background: #1E293B;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6366F1, #10B981);
+            margin-top: -7px;
+            box-shadow: 0 0 14px rgba(16, 185, 129, 0.55);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+
+        /* Subtle grid texture */
+        .subtle-grid {
+            background-size: 42px 42px;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-accent-indigo selection:text-white">
+
+    <!-- Ambient Background Accents -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div class="absolute -top-36 -left-36 w-[28rem] h-[28rem] rounded-full bg-accent-indigo/15 blur-[130px]"></div>
+        <div class="absolute top-1/3 -right-36 w-[30rem] h-[30rem] rounded-full bg-accent-violet/15 blur-[140px]"></div>
+        <div class="absolute bottom-0 left-1/3 w-[26rem] h-[26rem] rounded-full bg-accent-emerald/10 blur-[130px]"></div>
+    </div>
+
+    <!-- Sticky Top Navigation Bar (All 8 Sections) -->
+    <header class="sticky top-0 z-50 border-b border-white/10 bg-surface-base/90 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Title & Authors -->
+                <a href="#sec-1-intro" class="flex items-center gap-3 min-w-0 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-accent-indigo via-accent-violet to-accent-emerald flex items-center justify-center shrink-0 shadow-md">
+                        <i class="fa-solid fa-compass-drafting text-white text-sm"></i>
+                    </div>
+                    <div class="truncate">
+                        <span class="font-display font-bold text-sm sm:text-base text-white tracking-tight block truncate">
+                            AI in Marketing &amp; Social Media
+                        </span>
+                        <span class="text-[11px] text-slate-400 hidden sm:block truncate">
+                            Cassie Young &bull; Yadel Apud Rodriguez &bull; William Guaman
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop 8-Section Nav -->
+                <nav aria-label="Project Outline Sections" class="hidden xl:flex items-center gap-1">
+                    <a href="#sec-1-intro" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">1. Intro</a>
+                    <a href="#sec-2-background" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">2. Background</a>
+                    <a href="#sec-3-methods" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">3. Methods</a>
+                    <a href="#sec-4-findings" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">4. Findings</a>
+                    <a href="#sec-5-analysis" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">5. Analysis</a>
+                    <a href="#sec-6-looking-ahead" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">6. Looking Ahead</a>
+                    <a href="#sec-7-conclusion" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">7. Conclusion</a>
+                    <a href="#sec-8-works-cited" class="ml-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-accent-indigo/20 text-indigo-200 border border-accent-indigo/40 hover:bg-accent-indigo hover:text-white transition">8. Works Cited</a>
+                </nav>
+
+                <!-- Tablet / Mobile Menu Button -->
+                <button id="mobile-nav-btn" aria-label="Open Navigation Menu" class="xl:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:bg-white/10">
+                    <i class="fa-solid fa-bars text-base"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Collapsible Drawer for Smaller Screens -->
+        <div id="mobile-nav-drawer" class="hidden xl:hidden border-t border-white/10 bg-surface-raised/95 backdrop-blur-xl px-4 py-4">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <a href="#sec-1-intro" class="mobile-nav-link px-3 py-2 rounded-xl text-xs font-medium bg-white/5 text-slate-200 hover:bg-accent-indigo/30">1. Introduction</a>
+                <a href="#sec-2-background" class="mobile-nav-link px-3 py-2 rounded-xl text-xs font-medium bg-white/5 text-slate-200 hover:bg-accent-indigo/30">2. Background &amp; Goals</a>
+                <a href="#sec-3-methods" class="mobile-nav-link px-3 py-2 rounded-xl text-xs font-medium bg-white/5 text-slate-200 hover:bg-accent-indigo/30">3. Research Methods</a>
+                <a href="#sec-4-findings" class="mobile-nav-link px-3 py-2 rounded-xl text-xs font-medium bg-white/5 text-slate-200 hover:bg-accent-indigo/30">4. What We Found</a>
+                <a href="#sec-5-analysis" class="mobile-nav-link px-3 py-2 rounded-xl text-xs font-medium bg-white/5 text-slate-200 hover:bg-accent-indigo/30">5. Analysis &amp; Synthesis</a>
+                <a href="#sec-6-looking-ahead" class="mobile-nav-link px-3 py-2 rounded-xl text-xs font-medium bg-white/5 text-slate-200 hover:bg-accent-indigo/30">6. Looking Ahead</a>
+                <a href="#sec-7-conclusion" class="mobile-nav-link px-3 py-2 rounded-xl text-xs font-medium bg-white/5 text-slate-200 hover:bg-accent-indigo/30">7. Conclusion &amp; CTA</a>
+                <a href="#sec-8-works-cited" class="mobile-nav-link px-3 py-2 rounded-xl text-xs font-semibold bg-accent-indigo/30 text-indigo-200 border border-accent-indigo/40">8. Works Cited</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10">
+
+        <!-- =====================================================================
+             1. INTRODUCTION (HOME)
+        ====================================================================== -->
+        <section id="sec-1-intro" class="pt-14 pb-20 md:pt-20 md:pb-28 subtle-grid border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-4xl mx-auto text-center">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent-indigo/15 border border-accent-indigo/30 text-indigo-200 text-xs sm:text-sm font-medium mb-6">
+                        <span class="w-2 h-2 rounded-full bg-accent-emerald"></span>
+                        <span>Section 01 &bull; Student Research Briefing &amp; Guide</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.12] hero-gradient-text mb-6">
+                        AI in Marketing &amp; Social Media: What We Actually Need to Know
+                    </h1>
+
+                    <!-- Hook Question & Daily Encounter Stats -->
+                    <p class="font-display font-semibold text-lg sm:text-2xl text-white mb-5">
+                        Honestly, how many times a day do you scroll past an AI post, ad, or chatbot without even noticing?
+                    </p>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-3xl mx-auto mb-8">
+                        It is pretty noticeable how quickly this became part of everyday life. <strong class="text-white">Verasight (May 2026)</strong> found that <strong class="text-emerald-300">80% of Americans</strong> see AI on social media at least sometimes <span class="cite-pill">Verasight, 2026</span>. And <strong class="text-white">Pew Research Center (Dec. 2025)</strong> reported that <strong class="text-indigo-300">64% of U.S. teens</strong> use AI chatbots (about <strong class="text-white">3 in 10</strong> every day), while around <strong class="text-violet-300">1 in 5 teens</strong> are on TikTok and YouTube almost constantly <span class="cite-pill">Pew Research, 2025</span>.
+                    </p>
+
+                    <!-- Team Authors Credit Bar -->
+                    <div class="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-4 px-5 py-3 rounded-2xl editorial-card text-xs sm:text-sm text-slate-200 mb-6">
+                        <span class="text-slate-400 font-semibold uppercase tracking-wider text-xs">Made by:</span>
+                        <span class="font-semibold text-white"><i class="fa-solid fa-user-pen text-accent-indigo mr-1.5"></i>Cassie Young, Yadel Apud Rodriguez &amp; William Guaman</span>
+                    </div>
+
+                    <!-- Single Note: How This Site Got Made -->
+                    <div class="max-w-3xl mx-auto mb-10 px-4 sm:px-5 py-3.5 rounded-2xl bg-emerald-950/35 border border-accent-emerald/35 text-xs sm:text-sm text-slate-200 leading-relaxed text-left sm:text-center">
+                        <i class="fa-solid fa-wand-magic-sparkles text-accent-emerald mr-1.5"></i>
+                        <strong class="text-white">How This Site Got Made:</strong> None of us knows how to make a website, so <strong class="text-white">William, Cassie, and Yadel</strong> pulled together the info, outline, and sources and typed the commands for AI to build it. This is just one free AI out of plenty of paid ones that could give better results, so we used it as a helper while we did the actual research.
+                    </div>
+
+                    <!-- Primary Navigation Actions -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <a href="#sec-2-background" class="w-full sm:w-auto px-7 py-3.5 rounded-xl font-display font-bold text-sm sm:text-base bg-gradient-to-r from-accent-indigo to-accent-violet text-white shadow-lg shadow-accent-indigo/25 hover:opacity-95 transition flex items-center justify-center gap-2">
+                            <span>Read the Project</span>
+                            <i class="fa-solid fa-arrow-down text-xs"></i>
+                        </a>
+                        <a href="#sec-4-findings" class="w-full sm:w-auto px-7 py-3.5 rounded-xl font-display font-semibold text-sm sm:text-base bg-white/5 border border-white/15 text-slate-200 hover:bg-white/10 transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-layer-group text-accent-emerald"></i>
+                            <span>See What We Found</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Why This Topic Matters & Audience Callout + Quick Site Preview -->
+                <div class="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-5 editorial-card rounded-2xl p-6 sm:p-7">
+                        <span class="text-xs font-bold uppercase tracking-wider text-accent-emerald">Why We Picked This &bull; Who It's For</span>
+                        <h2 class="font-display font-bold text-xl sm:text-2xl text-white mt-2 mb-3">
+                            Built for Students and Younger Generations
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-4">
+                            We chose this topic because we are entering the job market in a few years and already spend a lot of time on social platforms shaped by AI. Understanding how it works now makes a lot more sense than waiting until graduation.
+                        </p>
+                        <div class="p-3.5 rounded-xl bg-surface-base/80 border border-white/10 text-xs text-slate-300">
+                            <strong class="text-white">Our angle:</strong> Businesses are using AI to cut costs and scale up output, and we are still in the early stages of where this technology is headed.
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 editorial-card rounded-2xl p-6 sm:p-7">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-300">What's Inside (Sections 1–8)</span>
+                            <span class="text-xs text-slate-400">10 Sources</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                            <a href="#sec-2-background" class="p-3.5 rounded-xl bg-surface-base/70 border border-white/10 hover:border-accent-indigo/50 transition block">
+                                <span class="font-mono text-indigo-300 font-semibold">02. Background &amp; Goals</span>
+                                <p class="text-slate-300 mt-1">Why cheaper reach, faster work, and early AI stages matter to us.</p>
+                            </a>
+                            <a href="#sec-3-methods" class="p-3.5 rounded-xl bg-surface-base/70 border border-white/10 hover:border-accent-indigo/50 transition block">
+                                <span class="font-mono text-indigo-300 font-semibold">03. Research Methods</span>
+                                <p class="text-slate-300 mt-1">How we chose 10 credible sites and sorted notes into themes.</p>
+                            </a>
+                            <a href="#sec-4-findings" class="p-3.5 rounded-xl bg-surface-base/70 border border-white/10 hover:border-accent-emerald/50 transition block">
+                                <span class="font-mono text-emerald-300 font-semibold">04. What We Found</span>
+                                <p class="text-slate-300 mt-1">Jobs, ad costs, social feeds, upsides, and downsides compared.</p>
+                            </a>
+                            <a href="#sec-5-analysis" class="p-3.5 rounded-xl bg-surface-base/70 border border-white/10 hover:border-accent-violet/50 transition block">
+                                <span class="font-mono text-violet-300 font-semibold">05. Analysis &amp; Synthesis</span>
+                                <p class="text-slate-300 mt-1">Where sources line up, where they clash, and what it means for students.</p>
+                            </a>
+                            <a href="#sec-6-looking-ahead" class="p-3.5 rounded-xl bg-surface-base/70 border border-white/10 hover:border-accent-violet/50 transition block">
+                                <span class="font-mono text-violet-300 font-semibold">06. Looking Ahead</span>
+                                <p class="text-slate-300 mt-1">Growing up with stronger AI, skills to build, and our group take.</p>
+                            </a>
+                            <a href="#sec-7-conclusion" class="p-3.5 rounded-xl bg-surface-base/70 border border-white/10 hover:border-accent-emerald/50 transition block">
+                                <span class="font-mono text-emerald-300 font-semibold">07–08. Conclusion &amp; Works Cited</span>
+                                <p class="text-slate-300 mt-1">Wrapping up, taking action, and all 10 full source entries.</p>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             2. PROJECT BACKGROUND & OBJECTIVES (PHASE 1)
+        ====================================================================== -->
+        <section id="sec-2-background" class="py-20 md:py-24 border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mb-12">
+                    <span class="text-xs font-bold uppercase tracking-widest text-accent-indigo">Section 02 &bull; Phase 1</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2 mb-4">
+                        Background &amp; What We Wanted to Figure Out
+                    </h2>
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                        Our topic is <strong class="text-white">how AI influences marketing jobs and impacts social media</strong>. We wanted to connect what shows up in everyday feeds with how marketing roles and hiring are actually changing.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Objective 1: Core Topic & Goal -->
+                    <div class="editorial-card rounded-2xl p-6 sm:p-7">
+                        <div class="w-11 h-11 rounded-xl bg-accent-indigo/20 border border-accent-indigo/30 text-indigo-300 flex items-center justify-center text-lg mb-5">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Our Main Goal</h3>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                            Our goal was to look into how AI is changing marketing careers while reshaping how people discover brands, scroll feeds, and interact online.
+                        </p>
+                    </div>
+
+                    <!-- Objective 2: Cost & Efficiency Advantage -->
+                    <div class="editorial-card rounded-2xl p-6 sm:p-7">
+                        <div class="w-11 h-11 rounded-xl bg-accent-emerald/20 border border-accent-emerald/30 text-emerald-300 flex items-center justify-center text-lg mb-5">
+                            <i class="fa-solid fa-coins"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Lower Cost &amp; Higher Speed</h3>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                            AI lets companies reach more people and test campaigns for less money and time than traditional workflows <span class="cite-pill">McKinsey, 2026</span> <span class="cite-pill">AMA, 2026</span>. That shifts how teams budget and hire.
+                        </p>
+                    </div>
+
+                    <!-- Objective 3: Early-Stage Glimpse -->
+                    <div class="editorial-card rounded-2xl p-6 sm:p-7">
+                        <div class="w-11 h-11 rounded-xl bg-accent-violet/20 border border-accent-violet/30 text-violet-300 flex items-center justify-center text-lg mb-5">
+                            <i class="fa-solid fa-binoculars"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Still in Early Stages</h3>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                            What we see right now is still an early version of AI <span class="cite-pill">Stanford HAI, 2026</span>. Looking at it today gives a realistic sense of what future generations will grow up with.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             3. OUR RESEARCH METHODS (PHASES 2 & 3)
+        ====================================================================== -->
+        <section id="sec-3-methods" class="py-20 md:py-24 border-b border-white/10 bg-surface-raised/40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mb-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-accent-violet">Section 03 &bull; Phases 2 &amp; 3</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2 mb-4">
+                        How We Found &amp; Sorted Our Info
+                    </h2>
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                        In Phases 2 and 3, <strong class="text-white">William, Cassie, and Yadel</strong> picked <strong class="text-white">10 websites and reports</strong> that seemed legit, saved the <strong class="text-white">URL, author, and date</strong> for each one, and put our notes into groups so it was way easier to make sense of later.
+                    </p>
+                </div>
+
+                <!-- Credibility Criteria & Theme Sorting Cards -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
+                    <div class="editorial-card rounded-2xl p-6">
+                        <h3 class="font-display font-bold text-lg text-white mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-shield-halved text-accent-emerald"></i>
+                            Why We Considered These 10 Sites Credible
+                        </h3>
+                        <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed">
+                            <li><strong class="text-white">Marketing Orgs:</strong> The American Marketing Association (AMA) and Content Marketing Institute (CMI) survey working marketers on pay, roles, and daily tasks.</li>
+                            <li><strong class="text-white">Research Centers:</strong> Stanford HAI's AI Index and Pew Research Center publish clear data and survey methods instead of just opinions.</li>
+                            <li><strong class="text-white">Industry &amp; Labor Reports:</strong> McKinsey, PwC (analyzing over a billion job postings across 27 countries), and the World Economic Forum track broad hiring and business shifts.</li>
+                            <li><strong class="text-white">AI &amp; Social Studies:</strong> SmarterX/MAICON, HubSpot, and Verasight show how marketing teams use AI and how regular users notice it on social media.</li>
+                        </ul>
+                    </div>
+
+                    <div class="editorial-card rounded-2xl p-6">
+                        <h3 class="font-display font-bold text-lg text-white mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-folder-tree text-accent-indigo"></i>
+                            How We Grouped Our Notes (Phase 3)
+                        </h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                            We split what we found into four groups so we could compare them side by side without getting lost:
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+                            <div class="p-3 rounded-xl bg-surface-base/80 border border-white/10">
+                                <span class="font-semibold text-indigo-300 block">1. Marketing Jobs</span>
+                                <span class="text-slate-400">Routine stuff, new titles, pay, and hiring.</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-surface-base/80 border border-white/10">
+                                <span class="font-semibold text-emerald-300 block">2. Business &amp; Ads</span>
+                                <span class="text-slate-400">Costs, speed, ad reach, and how teams work.</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-surface-base/80 border border-white/10">
+                                <span class="font-semibold text-violet-300 block">3. Social Media</span>
+                                <span class="text-slate-400">Feeds, teen habits, algorithms, and chatbots.</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-surface-base/80 border border-white/10">
+                                <span class="font-semibold text-cyan-300 block">4. Future &amp; Risks</span>
+                                <span class="text-slate-400">Where AI goes next, trust issues, and safety gaps.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Source Filter & Metadata Table -->
+                <div class="editorial-card rounded-2xl p-6 sm:p-8">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-white">
+                                Our 10 Sources: URLs, Authors &amp; Dates
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
+                                Tap a topic to filter the list.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button class="method-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-surface-base transition" data-theme="all">All 10 Sources</button>
+                            <button class="method-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 transition" data-theme="jobs">Marketing Jobs</button>
+                            <button class="method-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 transition" data-theme="business">Business Practice</button>
+                            <button class="method-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 transition" data-theme="social">Social Media</button>
+                            <button class="method-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 transition" data-theme="future">Future Trajectory</button>
+                        </div>
+                    </div>
+
+                    <div id="methods-source-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             4. WHAT WE FOUND (PHASE 4 CONTENT)
+        ====================================================================== -->
+        <section id="sec-4-findings" class="py-20 md:py-28 border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mb-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-accent-emerald">Section 04 &bull; Phase 4</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2 mb-4">
+                        What We Found
+                    </h2>
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                        Here is what we actually saw across our 10 sources on <strong class="text-white">marketing jobs</strong>, <strong class="text-white">social media</strong>, and the <strong class="text-white">good vs. bad</strong>.
+                    </p>
+                </div>
+
+                <!-- Pillar Switcher Tabs -->
+                <div class="flex flex-wrap gap-3 mb-8">
+                    <button class="findings-tab-btn px-5 py-3 rounded-xl font-display font-bold text-sm bg-gradient-to-r from-accent-indigo to-accent-violet text-white shadow-md transition" data-pillar="jobs">
+                        <i class="fa-solid fa-briefcase mr-2"></i>A. Marketing Jobs
+                    </button>
+                    <button class="findings-tab-btn px-5 py-3 rounded-xl font-display font-bold text-sm bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 transition" data-pillar="social">
+                        <i class="fa-solid fa-hashtag mr-2"></i>B. Social Media
+                    </button>
+                    <button class="findings-tab-btn px-5 py-3 rounded-xl font-display font-bold text-sm bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 transition" data-pillar="benefits-concerns">
+                        <i class="fa-solid fa-scale-balanced mr-2"></i>C. Good vs. Bad
+                    </button>
+                </div>
+
+                <!-- PILLAR A: AI & MARKETING JOBS -->
+                <div id="pillar-jobs" class="findings-panel space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Tasks AI Takes Over -->
+                        <div class="editorial-card rounded-2xl p-6">
+                            <span class="text-xs font-bold uppercase tracking-wider text-rose-300">Tasks AI Takes Over</span>
+                            <h3 class="font-display font-bold text-xl text-white mt-1.5 mb-3">Repetitive &amp; Routine Work</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                                <strong class="text-white">CMI (2026)</strong> found 47% of marketers use AI for repetitive tasks, and <strong class="text-white">AMA (2026)</strong> notes that routine work like rough first drafts, basic scheduling, keyword lists, and standard reports is easiest to automate <span class="cite-pill">CMI, 2026</span> <span class="cite-pill">AMA, 2026</span>.
+                            </p>
+                            <p class="text-xs text-slate-400">
+                                <strong class="text-slate-200">Comparing sources:</strong> AMA focuses mostly on day-to-day marketing tasks (like basic SEO, ad setup, and drafts), while the World Economic Forum (2025) looks across all jobs and lists basic graphic design and data entry among roles declining fastest overall <span class="cite-pill">WEF, 2025</span>.
+                            </p>
+                        </div>
+
+                        <!-- New Roles Created -->
+                        <div class="editorial-card rounded-2xl p-6">
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-300">New Roles Created</span>
+                            <h3 class="font-display font-bold text-xl text-white mt-1.5 mb-3">Managing &amp; Guiding AI</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                                Both <strong class="text-white">AMA (2026)</strong> and <strong class="text-white">SmarterX (2026)</strong> highlight newer roles like <strong class="text-white">agentic commerce specialists</strong>, <strong class="text-white">AI workflow designers</strong>, <strong class="text-white">AI governance/process leads</strong>, and <strong class="text-white">prompt designers</strong> <span class="cite-pill">AMA, 2026</span> <span class="cite-pill">SmarterX, 2026</span>. AMA also notes influencer marketing grew 18% in 2025.
+                            </p>
+                            <p class="text-xs text-slate-400">
+                                <strong class="text-slate-200">Comparing sources:</strong> SmarterX emphasizes larger organizations setting up AI rules and workflows, while CMI (2026) shows only 10% of teams had created formal new AI job titles yet, so many of these roles are still taking shape <span class="cite-pill">SmarterX, 2026</span> <span class="cite-pill">CMI, 2026</span>.
+                            </p>
+                        </div>
+
+                        <!-- Cost & Efficiency vs. Human Workers -->
+                        <div class="editorial-card rounded-2xl p-6">
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">Cost &amp; Efficiency vs. People</span>
+                            <h3 class="font-display font-bold text-xl text-white mt-1.5 mb-3">Saving Money Without Replacing Everyone</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed mb-3">
+                                <strong class="text-white">McKinsey</strong> shows AI can speed up campaigns, lower outside spend, and lift sales ROI by 10 to 20% <span class="cite-pill">McKinsey, 2026</span>, and <strong class="text-white">PwC (2026)</strong> connects AI with higher productivity and a <strong class="text-emerald-300">56% wage premium</strong> for AI-skilled workers <span class="cite-pill">PwC, 2026</span>. Still, <strong class="text-white">CMI (2026)</strong> found only <strong class="text-white">11%</strong> replaced staff with AI, while <strong class="text-amber-300">76%</strong> wear multiple hats <span class="cite-pill">CMI, 2026</span>.
+                            </p>
+                            <p class="text-xs text-slate-400">
+                                <strong class="text-slate-200">Comparing sources:</strong> PwC found entry-level AI-exposed roles requiring stronger judgment rose 35% (while some other entry-level roles fell 10%), which points to higher expectations rather than every job disappearing <span class="cite-pill">PwC, 2026</span>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Cost & Efficiency Comparison Tool -->
+                    <div class="light-panel rounded-2xl p-6 sm:p-8 shadow-xl">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-accent-indigo">Try It Out</span>
+                                <h4 class="font-display font-bold text-xl sm:text-2xl text-slate-900 mt-1">
+                                    Manual Work vs. AI-Helped Campaigns
+                                </h4>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                                    Move the slider to see a rough estimate of monthly costs, how many post/ad versions you get, and what people actually do.
+                                </p>
+                            </div>
+                            <span id="job-sim-badge" class="px-3.5 py-1.5 rounded-full bg-indigo-100 text-indigo-800 font-display font-bold text-xs sm:text-sm self-start lg:self-center">
+                                60% AI-Helped
+                            </span>
+                        </div>
+
+                        <div class="my-6">
+                            <label for="job-sim-slider" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                                Slide to Change AI Share (0% Mostly Manual &rarr; 100% Heavily AI-Assisted)
+                            </label>
+                            <input id="job-sim-slider" type="range" min="0" max="100" value="60" class="w-full">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="p-4 rounded-xl bg-white border border-slate-200">
+                                <span class="text-xs font-semibold text-slate-500 uppercase">Rough Monthly Cost</span>
+                                <div id="job-sim-cost" class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mt-1">$6,800</div>
+                                <p id="job-sim-cost-sub" class="text-xs text-emerald-700 font-medium mt-1">Lower extra cost per asset vs. $16,000 manual</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-white border border-slate-200">
+                                <span class="text-xs font-semibold text-slate-500 uppercase">Post &amp; Ad Versions / Month</span>
+                                <div id="job-sim-output" class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mt-1">64 Versions</div>
+                                <p id="job-sim-output-sub" class="text-xs text-indigo-700 font-medium mt-1">Faster variations for testing different audiences</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-white border border-slate-200">
+                                <span class="text-xs font-semibold text-slate-500 uppercase">What People Focus On</span>
+                                <div id="job-sim-focus" class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mt-1">Ideas + Fact-Check</div>
+                                <p id="job-sim-focus-sub" class="text-xs text-slate-600 mt-1">Less busywork; more checking tone and accuracy</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PILLAR B: AI & SOCIAL MEDIA -->
+                <div id="pillar-social" class="findings-panel hidden space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="editorial-card rounded-2xl p-6">
+                            <span class="text-xs font-bold uppercase tracking-wider text-cyan-300">Targeted Ads &amp; Algorithms</span>
+                            <h3 class="font-display font-bold text-xl text-white mt-1.5 mb-3">Why Your Feed Looks Like That</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Algorithms track what you stop on, tap, and share to pick what comes next, and they help brands show ads to specific people instead of guessing <span class="cite-pill">McKinsey, 2026</span> <span class="cite-pill">HubSpot, 2026</span>. <strong class="text-white">Verasight (2026)</strong> found 80% of Americans notice AI on social media at least sometimes <span class="cite-pill">Verasight, 2026</span>.
+                            </p>
+                        </div>
+
+                        <div class="editorial-card rounded-2xl p-6">
+                            <span class="text-xs font-bold uppercase tracking-wider text-violet-300">Content &amp; Chatbots</span>
+                            <h3 class="font-display font-bold text-xl text-white mt-1.5 mb-3">Posts, Images &amp; Bots Everywhere</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Brands use AI to make captions, visuals, and versions for different apps <span class="cite-pill">HubSpot, 2026</span>, while chatbots reply right away. <strong class="text-white">Pew Research (2025)</strong> found 64% of U.S. teens use AI chatbots (about 3 in 10 every day), alongside heavy TikTok and YouTube use (~1 in 5 almost constantly) <span class="cite-pill">Pew Research, 2025</span>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="editorial-card rounded-2xl p-6 border-l-4 border-l-accent-violet">
+                        <h4 class="font-display font-bold text-base text-white mb-2">Comparing sources: Daily scrolling vs. making content</h4>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            <strong class="text-white">Verasight (2026)</strong> and <strong class="text-white">Pew Research (2025)</strong> show people run into AI and chatbots all the time, while <strong class="text-white">HubSpot (2026)</strong> points out that pumping out AI posts fast doesn't mean people actually care. Boring AI posts get scrolled past, while real human voices and short videos still hit way better <span class="cite-pill">Verasight, 2026</span> <span class="cite-pill">Pew Research, 2025</span> <span class="cite-pill">HubSpot, 2026</span>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- PILLAR C: BENEFITS VS. CONCERNS -->
+                <div id="pillar-benefits-concerns" class="findings-panel hidden space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="editorial-card rounded-2xl p-6 border-accent-emerald/30">
+                            <div class="flex items-center gap-2 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-2">
+                                <i class="fa-solid fa-circle-plus"></i> The Good Stuff
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white mb-3">Speed, Lower Cost &amp; More Reach</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Smaller teams and tight budgets can move faster, brainstorm quick ideas, spend less making assets, and reach more people <span class="cite-pill">McKinsey, 2026</span> <span class="cite-pill">HubSpot, 2026</span>. <strong class="text-white">Stanford HAI (2026)</strong> also shows how fast AI models are improving and getting picked up <span class="cite-pill">Stanford HAI, 2026</span>.
+                            </p>
+                        </div>
+
+                        <div class="editorial-card rounded-2xl p-6 border-rose-500/30">
+                            <div class="flex items-center gap-2 text-rose-300 text-xs font-bold uppercase tracking-wider mb-2">
+                                <i class="fa-solid fa-triangle-exclamation"></i> The Concerns
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white mt-1.5 mb-3">Entry-Level Pressure, Low-Effort Content &amp; Trust</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Key concerns include tighter entry-level openings and heavier workloads <span class="cite-pill">PwC, 2026</span> <span class="cite-pill">CMI, 2026</span>, feeds getting crowded with repetitive AI posts <span class="cite-pill">HubSpot, 2026</span>, heavy teen chatbot use <span class="cite-pill">Pew Research, 2025</span>, and AI incidents moving faster than safety evaluations <span class="cite-pill">Stanford HAI, 2026</span>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="editorial-card rounded-2xl p-6 border-l-4 border-l-accent-emerald">
+                        <h4 class="font-display font-bold text-base text-white mb-2">Comparing sources: Fast growth vs. safety &amp; trust</h4>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            <strong class="text-white">Stanford HAI (2026)</strong> shows AI tools and rollouts are moving faster than safety checks and incident tracking, which matches <strong class="text-white">HubSpot (2026)</strong> where people tune out or lose trust when stuff feels fake or sloppy <span class="cite-pill">Stanford HAI, 2026</span> <span class="cite-pill">HubSpot, 2026</span>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             5. OUR ANALYSIS & SYNTHESIS (PHASE 4)
+        ====================================================================== -->
+        <section id="sec-5-analysis" class="py-20 md:py-24 border-b border-white/10 bg-surface-raised/40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mb-12">
+                    <span class="text-xs font-bold uppercase tracking-widest text-accent-indigo">Section 05 &bull; Phase 4</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2 mb-4">
+                        What It All Adds Up To
+                    </h2>
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                        Looking at all 10 sources together, a few clear patterns jump out, along with some places where the numbers tell different stories.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Where Sources Agree -->
+                    <div class="editorial-card rounded-2xl p-6 sm:p-7">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-bold uppercase mb-4">
+                            <i class="fa-solid fa-handshake"></i> Where They Agree
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">AI Skills Are Normal Now, But People Still Call the Shots</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            <strong class="text-white">AMA</strong>, <strong class="text-white">SmarterX</strong>, <strong class="text-white">WEF</strong>, <strong class="text-white">McKinsey</strong>, and <strong class="text-white">HubSpot</strong> all point to the same thing: knowing how to use AI is becoming basic, while humans still have to steer, check quality, and actually connect with real people <span class="cite-pill">AMA, 2026</span> <span class="cite-pill">SmarterX, 2026</span> <span class="cite-pill">HubSpot, 2026</span>.
+                        </p>
+                    </div>
+
+                    <!-- Tensions & Disagreements -->
+                    <div class="editorial-card rounded-2xl p-6 sm:p-7">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 text-xs font-bold uppercase mb-4">
+                            <i class="fa-solid fa-arrows-left-right"></i> Where They Disagree
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Efficiency Gains vs. Workload &amp; Safety Gaps</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Some reports highlight fast gains and ROI <span class="cite-pill">McKinsey, 2026</span>, while <strong class="text-white">CMI (2026)</strong> shows only 11% replaced workers with AI yet 76% juggle multiple roles, <strong class="text-white">PwC (2026)</strong> shows entry-level roles shifting toward stronger judgment, and <strong class="text-white">Stanford HAI (2026)</strong> points out safety gaps <span class="cite-pill">CMI, 2026</span> <span class="cite-pill">PwC, 2026</span> <span class="cite-pill">Stanford HAI, 2026</span>.
+                        </p>
+                    </div>
+
+                    <!-- What It Means for Students -->
+                    <div class="editorial-card rounded-2xl p-6 sm:p-7">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-300 text-xs font-bold uppercase mb-4">
+                            <i class="fa-solid fa-user-graduate"></i> What It Means for Us
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3">Don't Just Copy-Paste AI Stuff</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Since anyone can generate basic drafts or posts now, students stand out by actually understanding what people care about, planning smart campaigns, and showing real work you checked yourself <span class="cite-pill">AMA, 2026</span> <span class="cite-pill">PwC, 2026</span>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             6. LOOKING AHEAD
+        ====================================================================== -->
+        <section id="sec-6-looking-ahead" class="py-20 md:py-28 border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mb-12">
+                    <span class="text-xs font-bold uppercase tracking-widest text-accent-violet">Section 06 &bull; Future Generations</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2 mb-4">
+                        Looking Ahead
+                    </h2>
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                        <strong class="text-white">Stanford HAI's 2026 AI Index Report</strong> highlights AI's "jagged frontier," meaning AI can handle tough tasks in one area while still making obvious or risky mistakes in another <span class="cite-pill">Stanford HAI, 2026</span>. Younger kids and future generations will grow up with much stronger AI than we have now, so knowing how to use it without blindly trusting it matters a lot.
+                    </p>
+                </div>
+
+                <!-- 5 Key Skills Students Should Build -->
+                <div class="mb-12">
+                    <h3 class="font-display font-bold text-xl text-white mb-5">5 Skills Worth Building Right Now</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                        <div class="editorial-card rounded-2xl p-5">
+                            <i class="fa-solid fa-lightbulb text-accent-emerald text-xl mb-3 block"></i>
+                            <h4 class="font-display font-bold text-base text-white mb-1.5">Creativity</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">Coming up with angles that actually feel fresh instead of sounding like generic AI <span class="cite-pill">HubSpot, 2026</span>.</p>
+                        </div>
+                        <div class="editorial-card rounded-2xl p-5">
+                            <i class="fa-solid fa-chess text-accent-indigo text-xl mb-3 block"></i>
+                            <h4 class="font-display font-bold text-base text-white mb-1.5">Strategy</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">Figuring out who you're talking to, what they want, and why a post or ad works <span class="cite-pill">AMA, 2026</span>.</p>
+                        </div>
+                        <div class="editorial-card rounded-2xl p-5">
+                            <i class="fa-solid fa-terminal text-accent-violet text-xl mb-3 block"></i>
+                            <h4 class="font-display font-bold text-base text-white mb-1.5">AI Literacy</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">Knowing how to prompt well, catch weird mistakes, and tell when AI is making stuff up <span class="cite-pill">SmarterX, 2026</span>.</p>
+                        </div>
+                        <div class="editorial-card rounded-2xl p-5">
+                            <i class="fa-solid fa-arrows-rotate text-cyan-300 text-xl mb-3 block"></i>
+                            <h4 class="font-display font-bold text-base text-white mb-1.5">Adaptability</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">Rolling with new tools and changing apps without getting stuck <span class="cite-pill">WEF, 2025</span>.</p>
+                        </div>
+                        <div class="editorial-card rounded-2xl p-5">
+                            <i class="fa-solid fa-shield-heart text-rose-300 text-xl mb-3 block"></i>
+                            <h4 class="font-display font-bold text-base text-white mb-1.5">Authenticity &amp; Ethics</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">Avoiding misleading claims, fake content, or careless posts just to chase engagement <span class="cite-pill">Stanford HAI, 2026</span>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Group Perspective Callout -->
+                <div class="editorial-card rounded-3xl p-6 sm:p-9 border-accent-indigo/40 bg-gradient-to-br from-surface-card via-surface-card to-indigo-950/40">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-5 border-b border-white/10">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-indigo-300">Our Perspective as a Group</span>
+                            <h3 class="font-display font-bold text-2xl text-white mt-1">
+                                William, Cassie, and Yadel
+                            </h3>
+                        </div>
+                        <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-slate-300">
+                            College Freshman Viewpoint
+                        </span>
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                        From where we sit as college freshmen, AI isn't going to wipe out every marketing job overnight, and it isn't ready to run things on its own either. Companies will keep using AI to save money and move faster, and future generations will grow up with much more capable AI than what we use today. Even as AI improves, people still bring real judgment, creativity, and accountability. Using AI to speed up the boring parts while thinking through the strategy yourself is the most practical approach.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             7. CONCLUSION & CALL TO ACTION (PHASE 5)
+        ====================================================================== -->
+        <section id="sec-7-conclusion" class="py-20 md:py-24 border-b border-white/10 bg-surface-raised/40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-4xl space-y-5">
+                    <span class="text-xs font-bold uppercase tracking-widest text-accent-emerald">Section 07 &bull; Phase 5</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+                        Conclusion &amp; What to Do Next
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                        <strong class="text-white">Recap:</strong> AI is already a regular part of social feeds and teen chatbot use. It helps businesses lower costs and reach audiences faster while shifting marketing away from routine busywork toward strategy, managing AI tools, and keeping audience trust. At the same time, fast progress alongside lagging safety checks shows we are still early and human judgment still matters.
+                    </p>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                        <strong class="text-white">Why it matters &amp; call to action:</strong> As students and future generations, don't just scroll passively or let AI do all the thinking for you. Get comfortable using AI tools, fact-check what they produce, build strong creative and strategic habits, and stay ready as the next wave of AI arrives.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             7. CONCLUSION & CALL TO ACTION (PHASE 5)
+        ====================================================================== -->
+        <section id="sec-7-conclusion" class="py-20 md:py-24 border-b border-white/10 bg-surface-raised/40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-4xl space-y-5">
+                    <span class="text-xs font-bold uppercase tracking-widest text-accent-emerald">Section 07 &bull; Phase 5</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+                        Wrapping Up &amp; What to Do Next
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                        <strong class="text-white">Recap:</strong> AI is already all over social media feeds and teen chatbot habits. It helps businesses spend less and reach people faster while shifting marketing work away from boring busywork toward strategy, managing AI tools, and keeping people's trust. At the same time, rapid progress alongside uneven safety checks shows we're still early and people still need to pay attention.
+                    </p>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                        <strong class="text-white">Why it matters &amp; what to do:</strong> As students and future generations, don't just mindlessly scroll or let AI do all your thinking for you. Mess around with AI tools so you actually get how they work, double-check what they give you, build real creative and strategy skills, and stay ready as the next version of AI rolls out.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             8. WORKS CITED / SOURCE LIBRARY
+        ====================================================================== -->
+        <section id="sec-8-works-cited" class="py-20 md:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mb-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-accent-indigo">Section 08 &bull; Complete Reference List</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2 mb-3">
+                        Works Cited / Source Library
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        All 10 research sources used across our project, including organization/publication, title, author(s), publication date, and URL.
+                    </p>
+                </div>
+
+                <ol id="works-cited-list" class="space-y-3.5">
+                    <!-- Populated cleanly via JS from the canonical 10 sources array -->
+                </ol>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer with Required Team Credit -->
+    <footer class="border-t border-white/10 bg-surface-base py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div>
+                <p class="font-display font-bold text-sm sm:text-base text-white">
+                    AI in Marketing &amp; Social Media: A Student's Guide to Tomorrow
+                </p>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                    Created by <strong class="text-slate-200">William, Cassie, and Yadel</strong> &bull; Cassie Young, Yadel Apud Rodriguez &amp; William Guaman
+                </p>
+            </div>
+            <div class="flex flex-wrap gap-3 text-xs text-slate-400">
+                <a href="#sec-1-intro" class="hover:text-white transition">Top</a>
+                <span>&bull;</span>
+                <a href="#sec-3-methods" class="hover:text-white transition">Methods</a>
+                <span>&bull;</span>
+                <a href="#sec-8-works-cited" class="hover:text-white transition">Works Cited</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         INTERACTIVE JAVASCRIPT (DATA & UI CONTROLLERS)
+    ====================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Canonical 10 Sources Data
+            const SOURCES = [
+                {
+                    num: 1,
+                    org: 'American Marketing Association',
+                    title: '2026 State of Marketing Careers Report',
+                    authors: "Jen O'Brien & Steve Heisler",
+                    date: 'July 31, 2026',
+                    url: 'https://www.ama.org/marketing-news/2026-career-report/',
+                    themes: ['jobs', 'business'],
+                    summary: 'Examines marketing career shifts, AI fluency expectations, execution vs. strategy skills, and emerging roles like agentic commerce specialists and AI workflow designers.'
+                },
+                {
+                    num: 2,
+                    org: 'Content Marketing Institute',
+                    title: '2026 Career and Salary Outlook: Content and Marketing Professionals',
+                    authors: 'Stephanie Stahl / Robert Rose',
+                    date: 'April 8, 2026',
+                    url: 'https://contentmarketinginstitute.com/career-salary-outlook/content-marketing-salary-outlook',
+                    themes: ['jobs', 'business'],
+                    summary: 'Reports on workflow vs. headcount changes (11% replacing workers with AI vs. 76% doing more than one job), task automation, and compensation trends.'
+                },
+                {
+                    num: 3,
+                    org: 'SmarterX / Marketing AI Industry Council',
+                    title: '2026 Marketing Talent AI Impact Report',
+                    authors: 'Paul Roetzer & Mike Kaput / SmarterX',
+                    date: 'January 27, 2026',
+                    url: 'https://smarterx.ai/marketing-talent-ai-impact-report',
+                    themes: ['jobs', 'future'],
+                    summary: 'Focuses on AI literacy as baseline table stakes, emerging roles (AI process/governance leads, prompt designers, agent workflow managers), and human edge skills.'
+                },
+                {
+                    num: 4,
+                    org: 'World Economic Forum',
+                    title: 'The Future of Jobs Report 2025',
+                    authors: 'World Economic Forum',
+                    date: 'January 7, 2025',
+                    url: 'https://www.weforum.org/publications/the-future-of-jobs-report-2025',
+                    themes: ['jobs', 'future'],
+                    summary: 'Analyzes global labor market shifts through 2030, skill disruption/reskilling priorities, and growing vs. declining roles across industries.'
+                },
+                {
+                    num: 5,
+                    org: 'PwC',
+                    title: '2026 Global AI Jobs Barometer',
+                    authors: 'PwC Global AI Team',
+                    date: 'June 15, 2026',
+                    url: 'https://www.pwc.com/gx/en/services/ai/ai-jobs-barometer.html',
+                    themes: ['jobs', 'business'],
+                    summary: 'Evaluates over a billion job postings across 27 countries/territories, highlighting AI-linked productivity gains, a 56% AI-skill wage premium, and shifting entry-level skill bars.'
+                },
+                {
+                    num: 6,
+                    org: 'McKinsey & Company',
+                    title: 'AI-Powered Marketing and Sales with Generative AI',
+                    authors: 'McKinsey Digital / QuantumBlack',
+                    date: 'McKinsey Insights (2023–2026 Series)',
+                    url: 'https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/ai-powered-marketing-and-sales-with-generative-ai',
+                    themes: ['business', 'social'],
+                    summary: 'Details how AI and generative AI improve targeting, personalization, speed-to-market, cost efficiency, and commercial ROI across marketing and sales.'
+                },
+                {
+                    num: 7,
+                    org: 'HubSpot',
+                    title: '2026 State of Marketing Report / State of AI in Marketing',
+                    authors: 'HubSpot Research / Kieran Flanagan & Kipp Bodnar',
+                    date: '2026',
+                    url: 'https://www.hubspot.com/state-of-marketing',
+                    themes: ['business', 'social'],
+                    summary: 'Explores AI adoption in content creation and media production alongside audience content fatigue, short-form video value, and the need for authentic human point-of-view.'
+                },
+                {
+                    num: 8,
+                    org: 'Verasight',
+                    title: 'Eight-in-Ten Americans See AI on Social Media at Least Sometimes',
+                    authors: 'Verasight Research',
+                    date: 'May 2026',
+                    url: 'https://data.verasight.io/ai/eight-in-ten-americans-see-ai-on-social-media-at-least-sometimes/',
+                    themes: ['social'],
+                    summary: 'Survey evidence showing 80% of Americans encounter AI on social media at least sometimes, underscoring how visible AI has become in everyday feeds.'
+                },
+                {
+                    num: 9,
+                    org: 'Pew Research Center',
+                    title: 'Teens, Social Media and AI Chatbots 2025',
+                    authors: 'Michelle Faverio & Olivia Sidoti',
+                    date: 'December 9, 2025',
+                    url: 'https://www.pewresearch.org/internet/2025/12/09/teens-social-media-and-ai-chatbots-2025/',
+                    themes: ['social'],
+                    summary: 'Documents U.S. teen social platform habits (~1 in 5 on TikTok and YouTube almost constantly) and AI chatbot usage (64% overall, ~3 in 10 daily).'
+                },
+                {
+                    num: 10,
+                    org: 'Stanford HAI',
+                    title: 'The 2026 AI Index Report',
+                    authors: 'AI Index Steering Committee, Stanford Institute for Human-Centered AI',
+                    date: 'April 2026',
+                    url: 'https://hai.stanford.edu/ai-index/2026-ai-index-report',
+                    themes: ['future', 'social'],
+                    summary: 'Provides comprehensive benchmarks on AI technical capability, the "jagged frontier," rapid adoption, and rising AI incidents versus lagging safety evaluations.'
+                }
+            ];
+
+            // 1. Mobile Navigation Toggle
+            const mobileBtn = document.getElementById('mobile-nav-btn');
+            const mobileDrawer = document.getElementById('mobile-nav-drawer');
+            mobileBtn.addEventListener('click', () => {
+                mobileDrawer.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+            });
+
+            // 2. Section 3: Filterable Source Cards (URL, Author, Date)
+            const sourceListEl = document.getElementById('methods-source-list');
+            const methodFilterBtns = document.querySelectorAll('.method-filter-btn');
+
+            function renderMethodSources(theme = 'all') {
+                const list = theme === 'all' ? SOURCES : SOURCES.filter(s => s.themes.includes(theme));
+                sourceListEl.innerHTML = list.map(s => `
+                    <div class="p-4 rounded-xl bg-surface-base/85 border border-white/10 flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                                <span class="text-xs font-mono font-semibold text-indigo-300">#${String(s.num).padStart(2, '0')} &bull; ${s.org}</span>
+                                <span class="text-xs text-slate-400">${s.date}</span>
+                            </div>
+                            <h4 class="font-display font-bold text-sm sm:text-base text-white">${s.title}</h4>
+                            <p class="text-xs text-emerald-300/90 mt-1"><i class="fa-solid fa-user-check mr-1"></i>Author(s): ${s.authors}</p>
+                            <p class="text-xs text-slate-300 mt-2 leading-relaxed">${s.summary}</p>
+                        </div>
+                        <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-indigo-300 hover:text-white underline break-all">
+                            ${s.url}
+                        </a>
+                    </div>
+                `).join('');
+            }
+
+            renderMethodSources('all');
+
+            methodFilterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    methodFilterBtns.forEach(b => {
+                        b.classList.remove('bg-white', 'text-surface-base');
+                        b.classList.add('bg-white/5', 'text-slate-300', 'border', 'border-white/10');
+                    });
+                    btn.classList.add('bg-white', 'text-surface-base');
+                    btn.classList.remove('bg-white/5', 'text-slate-300', 'border', 'border-white/10');
+                    renderMethodSources(btn.getAttribute('data-theme'));
+                });
+            });
+
+            // 3. Section 4: Findings Pillar Tabs
+            const findingsTabBtns = document.querySelectorAll('.findings-tab-btn');
+            const findingsPanels = document.querySelectorAll('.findings-panel');
+
+            findingsTabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const target = btn.getAttribute('data-pillar');
+
+                    findingsTabBtns.forEach(b => {
+                        b.classList.remove('bg-gradient-to-r', 'from-accent-indigo', 'to-accent-violet', 'text-white', 'shadow-md');
+                        b.classList.add('bg-white/5', 'text-slate-300', 'border', 'border-white/10');
+                    });
+                    btn.classList.add('bg-gradient-to-r', 'from-accent-indigo', 'to-accent-violet', 'text-white', 'shadow-md');
+                    btn.classList.remove('bg-white/5', 'text-slate-300', 'border', 'border-white/10');
+
+                    findingsPanels.forEach(panel => {
+                        panel.classList.toggle('hidden', panel.id !== `pillar-${target}`);
+                    });
+                });
+            });
+
+            // 4. Section 4A: Interactive Cost & Efficiency Slider
+            const jobSlider = document.getElementById('job-sim-slider');
+            const jobBadge = document.getElementById('job-sim-badge');
+            const jobCost = document.getElementById('job-sim-cost');
+            const jobCostSub = document.getElementById('job-sim-cost-sub');
+            const jobOutput = document.getElementById('job-sim-output');
+            const jobOutputSub = document.getElementById('job-sim-output-sub');
+            const jobFocus = document.getElementById('job-sim-focus');
+            const jobFocusSub = document.getElementById('job-sim-focus-sub');
+
+            function updateJobSim(val) {
+                const pct = parseInt(val, 10);
+                const estCost = Math.round(16000 - (pct / 100) * 12400);
+                const variants = Math.round(16 + (pct / 100) * 84);
+
+                jobBadge.textContent = `${pct}% AI-Helped`;
+                jobCost.textContent = `$${estCost.toLocaleString()}`;
+                jobOutput.textContent = `${variants} Versions`;
+
+                if (pct < 35) {
+                    jobCostSub.textContent = 'Higher manual & agency production cost';
+                    jobOutputSub.textContent = 'Slower turnaround across channels';
+                    jobFocus.textContent = 'Mostly Manual';
+                    jobFocusSub.textContent = 'More time spent formatting & drafting';
+                } else if (pct <= 75) {
+                    jobCostSub.textContent = 'Lower extra cost per asset vs. $16,000 manual';
+                    jobOutputSub.textContent = 'Faster variations for testing different audiences';
+                    jobFocus.textContent = 'Ideas + Fact-Check';
+                    jobFocusSub.textContent = 'Less busywork; more checking tone and accuracy';
+                } else {
+                    jobCostSub.textContent = 'Leaner production cost with AI help';
+                    jobOutputSub.textContent = 'Lots of versions tested across channels';
+                    jobFocus.textContent = 'Direction + Review';
+                    jobFocusSub.textContent = 'People focus on strategy, accuracy & trust';
+                }
+            }
+
+            jobSlider.addEventListener('input', (e) => updateJobSim(e.target.value));
+            updateJobSim(jobSlider.value);
+
+            // 5. Section 8: Populate Complete Works Cited Library (All 10 Sources)
+            const worksCitedEl = document.getElementById('works-cited-list');
+            worksCitedEl.innerHTML = SOURCES.map(s => `
+                <li class="editorial-card rounded-xl p-4 sm:p-5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    <span class="font-mono font-bold text-indigo-300 mr-2">[${s.num}]</span>
+                    <strong class="text-white">${s.org}.</strong>
+                    <span class="italic text-slate-200">"${s.title}."</span>
+                    <span>Author(s): ${s.authors}.</span>
+                    <span>Published: ${s.date}.</span>
+                    <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="text-emerald-300 hover:underline ml-1 break-all">${s.url}</a>
+                </li>
+            `).join('');
+        });
+    </script>
+</body>
+</html>
